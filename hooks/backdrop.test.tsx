@@ -27,7 +27,7 @@ test('desktop and mobile draw the painting as pure vector within the length limi
     const life = all[all.length - 1]
     expect(life?.props?.isInteractive).toBe(true) // only a frame animates on desktop; a plain Svg is a still image
     expect(all.slice(0, -1).every(layer => !layer?.props?.isInteractive)).toBe(true)
-    expect(String(life?.props?.source)).toContain('preserveAspectRatio="xMidYMid slice"')
+    expect(String(life?.props?.source)).toContain('viewBox="0 0 160 60"') // the size the desktop let move
     expect(String(life?.props?.source).length).toBeLessThan(55000) // CSS-heavy scenes can double when rewritten
 
     const source = String(svg?.props?.source ?? '')

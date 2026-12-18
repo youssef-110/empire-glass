@@ -1,7 +1,7 @@
 # Empire Glass
 
 A look for the Claude desktop app: dark, smoky glass panels over a classical oil painting, Carle Vernet's
-*The Triumph of Aemilius Paulus* (1789). Birds cross the sky now and then, and smoke rises from the incense burner.
+*The Triumph of Aemilius Paulus* (1789). Small flocks of birds glide through the open sky in the top-right corner.
 
 ![The painting as the theme draws it](docs/preview.jpg)
 
@@ -32,8 +32,10 @@ line snaking through the cells.
   everywhere else. That soft part is what you see for a moment while the detail loads.
 - `hooks/detail-top.ts` and `hooks/detail-bottom.ts` hold the painting again at three times the detail, in 13 strips
   (each Svg is capped at 131,072 characters). They leave the sky and the smoke see-through.
-- `hooks/life.ts` is the motion: a small CSS-animated SVG drawn on top in an interactive frame, the one kind of
-  backdrop layer the desktop app animates. With Reduce Motion on, it rests out of sight and the painting shows as it is.
+- `hooks/life.ts` is the motion: a small CSS-animated SVG in an interactive frame in the top-right corner, the one
+  kind of backdrop layer the desktop app animates. The app decides when it plays: it held frames as wide as the window
+  still in testing, and it can hold even this one still when the computer is short of memory. With Reduce Motion on,
+  the birds rest out of sight. Either way the painting shows as it is.
 - `hooks/register.tsx` sets the colours (warm umber greys, cream text, a gilt accent), the glass, and the message
   bubbles, and stacks the layers.
 
