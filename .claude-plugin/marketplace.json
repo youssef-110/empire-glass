@@ -1,0 +1,6 @@
+{
+  "name": "empire-glass",
+  "owner": { "name": "youssef-110" },
+  "metadata": { "description": "Empire Glass, a Claude desktop look: smoky glass over Carle Vernet's The Triumph of Aemilius Paulus." },
+  "plugins": [{ "name": "empire-glass", "source": "./", "description": "Dark smoky glass panels over a classical oil painting, with birds and incense smoke that move." }]
+}
