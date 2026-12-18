@@ -7,7 +7,7 @@ const BACKDROP = {
   props: { scene: 'empire-glass', plugin: 'empire-glass', glass: { blur: 2, opacity: 0.55 } },
 } as const
 
-test('desktop and mobile draw the painting as pure vector within the length limit, with the live layer on top', async ($, on) => {
+test('desktop and mobile draw the painting as pure vector within the length limit, and nothing that moves', async ($, on) => {
   for (const surface of ['desktop', 'mobile'] as const) {
     const ui = await $.ui.mount({ ...BACKDROP, surface })
     const svg = await ui.find({ type: 'Svg' })
@@ -15,7 +15,7 @@ test('desktop and mobile draw the painting as pure vector within the length limi
     const all = await ui.findAll({ type: 'Svg' })
     await ui.unmount()
 
-    expect(all).toHaveLength(15) // the base mosaic, 13 detail strips and the live layer
+    expect(all).toHaveLength(14) // the base mosaic and 13 detail strips
     for (const layer of all) {
       const s = String(layer?.props?.source ?? '')
       expect(s.startsWith('<svg')).toBe(true)
@@ -23,12 +23,8 @@ test('desktop and mobile draw the painting as pure vector within the length limi
       expect(s.length).toBeLessThan(127000)
     }
 
-    expect(shader).toBeUndefined()
-    const life = all[all.length - 1]
-    expect(life?.props?.isInteractive).toBe(true) // only a frame animates on desktop; a plain Svg is a still image
-    expect(all.slice(0, -1).every(layer => !layer?.props?.isInteractive)).toBe(true)
-    expect(String(life?.props?.source)).toContain('viewBox="0 0 160 60"') // the size the desktop let move
-    expect(String(life?.props?.source).length).toBeLessThan(55000) // CSS-heavy scenes can double when rewritten
+    expect(shader).toBeUndefined() // a shader keeps the GPU drawing every frame
+    expect(all.every(layer => !layer?.props?.isInteractive)).toBe(true) // a frame is a page of its own
 
     const source = String(svg?.props?.source ?? '')
     expect(source.startsWith('<svg')).toBe(true)

@@ -1,7 +1,7 @@
 {
   "name": "empire-glass",
-  "version": "1.1.2",
-  "description": "Dark smoky glass panels over a classical oil painting (Carle Vernet, The Triumph of Aemilius Paulus, 1789), like the BennettOS desktop. Live on desktop: small flocks of birds cross the open sky in the top-right corner, over the painting as drawn.",
+  "version": "1.4.0",
+  "description": "Dark smoky glass panels over a classical oil painting (Carle Vernet, The Triumph of Aemilius Paulus, 1789), like the BennettOS desktop. A still picture: nothing animates or redraws once it is up.",
   "author": {
     "name": "youssef-110",
     "url": "https://github.com/youssef-110"

@@ -4,7 +4,6 @@ import { makeColors } from './make-colors.js'
 import { PAINTING } from './painting'
 import { DETAIL as TOP } from './detail-top'
 import { DETAIL as BOTTOM } from './detail-bottom'
-import { LIFE } from './life'
 
 const DETAIL = [...TOP, ...BOTTOM]
 
@@ -108,7 +107,7 @@ export const register: Register = on => {
     const layer = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const
 
     // Bottom: the base mosaic (sky and smoke at full detail, a soft under-painting elsewhere). Over it: the painting at
-    // three times the detail in thirteen strips. On top, in the top-right corner: the live layer, birds in a small frame.
+    // three times the detail in thirteen strips. Nothing moves: no shader, no frame, so nothing redraws once it is up.
     return (
       <Box position="relative" width="100%" height="100%">
         <Box {...layer}>
@@ -122,11 +121,6 @@ export const register: Register = on => {
             <Svg source={source} alt="" />
           </Box>
         ))}
-        <Box {...layer} flexDirection="row" justifyContent="flex-end" alignItems="flex-start">
-          <Box width="14%">
-            <Svg source={LIFE} alt="" isInteractive />
-          </Box>
-        </Box>
       </Box>
     )
   })
